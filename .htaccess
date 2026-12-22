@@ -9,6 +9,9 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 RewriteCond %{HTTP_HOST} !^www\. [NC]
 RewriteRule ^ https://www.%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+# Anciennes URL des articles -> dossier /articles/ (301)
+RewriteRule ^(amenagement-de-peine-avocat|audience-correctionnelle-tribunal|audition-libre-vos-droits|comparution-immediate-avocat|cour-assises-deroulement-proces-criminel|garde-a-vue-vos-droits|justice-penale-mineurs-avocat)\.html$ /articles/$1.html [L,R=301]
+
 # Bloquer les répertoires de build (ne pas uploader sur OVH, mais sécurité supplémentaire)
 RewriteRule ^node_modules(/|$) - [F,L]
 RewriteRule ^src(/|$) - [F,L]

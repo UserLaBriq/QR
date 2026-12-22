@@ -221,6 +221,14 @@ class CustomHeader extends HTMLElement {
       </header>
     `;
 
+    // Sous-dossier /articles/ : les liens relatifs du composant remontent d'un niveau
+    if (location.pathname.includes('/articles/')) {
+      this.querySelectorAll('a[href]').forEach(a => {
+        const h = a.getAttribute('href');
+        if (!/^(https?:|\/|#|mailto:|tel:|\.\.\/)/.test(h)) a.setAttribute('href', '../' + h);
+      });
+    }
+
     // ── Active link — fonctionne pour toutes les pages ──
     const path = (location.pathname.split('/').pop() || 'index.html').toLowerCase().split('?')[0].split('#')[0];
     this.querySelectorAll('.nav-page').forEach(el => {

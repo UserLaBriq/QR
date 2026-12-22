@@ -58,6 +58,14 @@ class CustomFooter extends HTMLElement {
       </footer>
     `;
 
+    // Sous-dossier /articles/ : les liens relatifs du composant remontent d'un niveau
+    if (location.pathname.includes('/articles/')) {
+      this.querySelectorAll('a[href]').forEach(a => {
+        const h = a.getAttribute('href');
+        if (!/^(https?:|\/|#|mailto:|tel:|\.\.\/)/.test(h)) a.setAttribute('href', '../' + h);
+      });
+    }
+
     if (window.feather) feather.replace();
   }
 }

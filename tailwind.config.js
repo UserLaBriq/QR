@@ -2,6 +2,7 @@
 module.exports = {
   content: [
     "./*.html",
+    "./articles/*.html",
     "./components/**/*.js",
     "./script.js"
   ],
